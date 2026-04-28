@@ -1,569 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bconnect — Grow Your Business</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BConnect</title>
 
-    :root {
-      --bg:       #0f0d0b;
-      --surface:  #1a1713;
-      --card:     #211e19;
-      --border:   #2e2a23;
-      --text:     #f2e8d5;
-      --muted:    #7a7265;
-      --accent:   #e8a430;
-      --accent-d: #b07d20;
-      --accent-l: rgba(232,164,48,.1);
-      --green:    #4caf78;
-      --warn:     #e05c2a;
-      --radius:   12px;
-    }
+<style>
+body{margin:0;background:#0e0e0e;color:#eee;font-family:sans-serif}
+.layout{display:flex}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
+.sidebar{
+width:220px;min-height:100vh;border-right:1px solid #222;
+padding:20px;background:#0b0b0b
+}
+.sidebar h3{color:#ff6b00;margin-bottom:20px}
+.side-btn{
+display:block;width:100%;margin-bottom:10px;padding:10px;
+background:#1a1a1a;border:1px solid #333;color:#ccc;
+cursor:pointer;border-radius:6px;text-align:left
+}
+.side-btn.active{background:#ff6b00;color:#000}
 
-    /* ── Nav ── */
-    nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px; height: 56px;
-      background: rgba(15,13,11,.9);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
+.main{flex:1}
+.Imp-but{
+  width:200px;
+  padding:12px;
+  background:#ad8b73;
+  color:#000;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  display: flex;
+ display:block;
+  margin:20px auto;
+}
+.Imp-but:hover{
+  background: #22c55e;
+}
+nav{
+display:flex;justify-content:space-between;
+padding:14px 20px;border-bottom:1px solid #222
+}
+nav a{color:#aaa;text-decoration:none;margin-left:15px}
 
-    .logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800; font-size: 1.2rem;
-      letter-spacing: -.02em; color: var(--text);
-    }
-    .logo span { color: var(--accent); }
+.hero{text-align:center;padding:40px 20px}
+.hero h1{font-size:28px}
+.hero em{color:#ff6b00;font-style:normal}
+.hero p{color:#888}
 
-    .nav-tag {
-      font-size: .72rem; font-weight: 600; color: var(--accent);
-      border: 1px solid var(--accent-d);
-      padding: 3px 10px; border-radius: 20px;
-    }
+.form-section{max-width:700px;margin:auto;padding:20px}
+.form-card{background:#161616;padding:20px;border-radius:8px;border:1px solid #222}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-group.full{grid-column:1/-1}
 
-    /* ── Page wrap ── */
-    .page { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
+input,select,textarea{
+background:#1c1c1c;border:1px solid #333;color:#fff;
+padding:10px;border-radius:6px;width:100%
+}
 
-    /* ── Hero ── */
-    .hero { margin-bottom: 36px; }
+button{
+background:#ff6b00;color:#000;border:none;
+padding:12px;border-radius:6px;width:100%;cursor:pointer;margin-top:10px
+}
 
-    .hero h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
-      font-weight: 800; line-height: 1.12;
-      letter-spacing: -.03em; margin-bottom: 10px;
-    }
+.loader{display:none;text-align:center;padding:20px;color:#888}
+.loader.active{display:block}
 
-    .hero h1 i { color: var(--accent); font-style: normal; }
+#output-section{display:none;max-width:800px;margin:auto;padding:20px}
+#output-section.visible{display:block}
 
-    .hero p { color: var(--muted); font-size: .9rem; font-weight: 300; max-width: 420px; }
+.output-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-    /* ── Feature cards ── */
-    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 32px; }
+.out-card{
+background:#161616;
+padding:14px;
+border-radius:8px;
+border:1px solid #222;
+}
 
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px 18px;
-      transition: border-color .2s;
-    }
+.out-card.full{grid-column:1/-1}
 
-    .card:hover { border-color: var(--accent-d); }
+.out-card.orange{border-top:3px solid #ff6b00}
+.out-card.green{border-top:3px solid #22c55e}
+.out-card.pink{border-top:3px solid #ff3e6c}
+.out-card.yellow{border-top:3px solid #ffd60a}
 
-    .card .icon { font-size: 1.1rem; display: block; margin-bottom: 10px; }
-    .card h3 { font-family: 'Syne', sans-serif; font-size: .83rem; font-weight: 700; margin-bottom: 5px; }
-    .card p  { font-size: .77rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+h3{margin:0 0 10px}
+#plan,#insta,#wa,#edge{
+white-space:pre-line;
+line-height:1.5;
+}
 
-    /* ── Form ── */
-    .form-section {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
-    }
-
-    .form-section h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: .72rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
-    }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: .75rem; font-weight: 500; color: var(--muted); }
-
-    .field input {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 13px;
-      font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--text);
-      outline: none; transition: border-color .15s, box-shadow .15s;
-    }
-
-    .field input::placeholder { color: var(--muted); opacity: .6; }
-    .field input:focus {
-      border-color: var(--accent-d);
-      box-shadow: 0 0 0 3px rgba(232,164,48,.07);
-    }
-
-    .btn-gen {
-      width: 100%; margin-top: 14px; padding: 12px;
-      background: var(--accent); color: #0f0d0b;
-      font-family: 'Syne', sans-serif; font-size: .92rem; font-weight: 700;
-      border: none; border-radius: 8px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: background .15s, transform .1s;
-    }
-
-    .btn-gen:hover  { background: #f0b540; }
-    .btn-gen:active { transform: scale(.99); }
-
-    .btn-gen .spinner {
-      width: 13px; height: 13px;
-      border: 1.5px solid rgba(15,13,11,.25);
-      border-top-color: #0f0d0b;
-      border-radius: 50%;
-      animation: spin .65s linear infinite;
-      display: none;
-    }
-
-    .btn-gen.loading .spinner  { display: block; }
-    .btn-gen.loading .btn-text { opacity: .55; }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ── Output card ── */
-    #output-card {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 16px;
-      animation: rise .3s ease;
-    }
-
-    #output-card.show { display: block; }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .out-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 20px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .out-bar-label {
-      font-family: 'Syne', sans-serif;
-      font-size: .72rem; font-weight: 700;
-      letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
-    }
-
-    .out-bar-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-    }
-
-    .out-section {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .out-section:last-child { border-bottom: none; }
-
-    .out-section-hd {
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .out-section-hd .s-ico { font-size: 1rem; }
-
-    .out-section-hd h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: .95rem; font-weight: 700;
-      letter-spacing: -.01em; color: var(--text);
-    }
-
-    .out-items { display: flex; flex-direction: column; gap: 10px; }
-
-    .out-item { display: flex; align-items: flex-start; gap: 10px; }
-
-    .out-item-n {
-      flex-shrink: 0;
-      width: 20px; height: 20px; border-radius: 5px;
-      background: var(--accent-l);
-      border: 1px solid rgba(232,164,48,.2);
-      font-size: .68rem; font-weight: 700; color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      margin-top: 3px;
-    }
-
-    .out-item-text {
-      font-family: 'DM Sans', sans-serif;
-      font-size: .9rem; font-weight: 300;
-      color: var(--text); line-height: 1.7;
-    }
-
-    .day-pill {
-      display: inline-block;
-      font-size: .68rem; font-weight: 700; color: var(--warn);
-      background: rgba(224,92,42,.1); border: 1px solid rgba(224,92,42,.25);
-      padding: 1px 7px; border-radius: 4px;
-      margin-right: 6px; vertical-align: middle;
-      font-family: 'Syne', sans-serif; letter-spacing: .04em;
-    }
-
-    .out-raw {
-      padding: 20px 24px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: .9rem; font-weight: 300;
-      line-height: 1.75; color: var(--text);
-      white-space: pre-wrap;
-    }
-
-    /* ── Freelancer banner ── */
-    .fl-banner {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-
-    .fl-text h4 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem; font-weight: 700; margin-bottom: 4px;
-    }
-
-    .fl-text p { font-size: .82rem; color: var(--muted); font-weight: 300; }
-
-    .btn-fl {
-      flex-shrink: 0; padding: 10px 20px;
-      background: transparent; border: 1px solid var(--accent); color: var(--accent);
-      font-family: 'Syne', sans-serif; font-size: .84rem; font-weight: 700;
-      border-radius: 8px; cursor: pointer;
-      transition: background .15s, color .15s; white-space: nowrap;
-    }
-
-    .btn-fl:hover { background: var(--accent); color: #0f0d0b; }
-
-    /* ── Modal ── */
-    .overlay {
-      position: fixed; inset: 0; z-index: 50;
-      background: rgba(0,0,0,.6); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center;
-    }
-
-    .overlay.open { display: flex; }
-
-    .modal {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 30px 26px;
-      max-width: 400px; width: 90%;
-      animation: rise .25s ease;
-    }
-
-    .modal h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem; font-weight: 700; margin-bottom: 5px;
-    }
-
-    .modal > p { color: var(--muted); font-size: .83rem; margin-bottom: 20px; }
-
-    .m-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-
-    .m-opt {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 15px; border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 8px; cursor: pointer;
-      transition: border-color .15s;
-    }
-
-    .m-opt:hover { border-color: var(--accent-d); }
-    .m-opt .m-ico { font-size: 1.1rem; }
-    .m-opt strong { display: block; font-size: .84rem; font-weight: 600; color: var(--text); }
-    .m-opt small  { font-size: .75rem; color: var(--muted); }
-
-    .btn-cancel {
-      width: 100%; padding: 10px; background: none;
-      border: 1px solid var(--border); color: var(--muted);
-      border-radius: 8px; font-family: 'DM Sans', sans-serif;
-      font-size: .83rem; cursor: pointer;
-      transition: color .15s, border-color .15s;
-    }
-
-    .btn-cancel:hover { color: var(--text); border-color: var(--muted); }
-
-    /* ── Responsive ── */
-    @media (max-width: 580px) {
-      nav { padding: 0 16px; }
-      .page { padding: 32px 14px 60px; }
-      .cards { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .fl-banner { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+@media(max-width:600px){
+.layout{flex-direction:column}
+.sidebar{width:100%;display:flex;gap:10px}
+.form-grid,.output-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
 
+<div class="layout">
+
+<div class="sidebar">
+  <h3>BConnect</h3>
+  <a href="#" class="side-btn active" onclick="setMode(event)">I'm a Business</a>
+  <a href="/freelancers" class="side-btn" onclick="setMode(event)">Register as Freelancer</a>
+</div>
+
+<div class="main">
+
 <nav>
-  <div class="logo">B<span>Connect</span></div>
-  <span class="nav-tag">AI Growth Tool</span>
+<div>Dashboard</div>
+<div>
+<a href="/freelancers">Hire to Upgrade your business</a>
+</div>
 </nav>
 
-<div class="page">
+<div class="hero">
+<h1>Your shop vs <em>Blinkit & Zepto</em></h1>
+<p>See Growth in Your Business with Us</p>
+</div>
 
-  <!-- Hero -->
-  <div class="hero">
-    <h1>Help your shop grow<br><i>without the big budget.</i></h1>
-    <p>Enter your business details and get a ready-to-use marketing plan in seconds.</p>
-  </div>
+<div class="form-section">
+<div class="form-card">
 
-  <!-- 3 Feature Cards -->
-  <div class="cards">
-    <div class="card">
-      <span class="icon">💬</span>
-      <h3>WhatsApp Messages</h3>
-      <p>3 ready-to-send promos tailored for your customers</p>
-    </div>
-    <div class="card">
-      <span class="icon">📸</span>
-      <h3>Instagram Ideas</h3>
-      <p>2 post concepts with captions to drive foot traffic</p>
-    </div>
-    <div class="card">
-      <span class="icon">🗓️</span>
-      <h3>3-Day Action Plan</h3>
-      <p>A practical low-cost strategy you can start today</p>
-    </div>
-  </div>
+<div class="form-grid">
+<select id="business">
+<option value="">Shop type</option>
+<option>Kirana</option>
+<option>Medical</option>
+<option>Fruits</option>
+<option>Other Enter in Goal</option>
+</select>
 
-  <!-- Form -->
-  <div class="form-section">
-    <h2>Tell us about your business</h2>
-    <div class="form-grid">
-      <div class="field">
-        <label>Business Type</label>
-        <input id="business" placeholder="e.g. Kirana store, Bakery"/>
-      </div>
-      <div class="field">
-        <label>Location</label>
-        <input id="location" placeholder="e.g. Kompally, Hyderabad"/>
-      </div>
-      <div class="field">
-        <label>Your Goal</label>
-        <input id="goal" placeholder="e.g. More walk-ins"/>
-      </div>
-      <div class="field">
-        <label>Monthly Budget</label>
-        <input id="budget" placeholder="e.g. ₹2000"/>
-      </div>
-    </div>
-    <button class="btn-gen" onclick="sendData()">
-      <div class="spinner"></div>
-      <span class="btn-text">Generate my plan</span>
-    </button>
-  </div>
+<input id="location" placeholder="Location">
 
-  <!-- Output Card -->
-  <div id="output-card">
-    <div class="out-bar">
-      <span class="out-bar-label">Your growth plan</span>
-      <div class="out-bar-dot"></div>
-    </div>
-    <div id="out-body"></div>
-  </div>
+<textarea id="goal" class="form-group full" placeholder="Goal"></textarea>
 
-  <!-- Freelancer Banner -->
-  <div class="fl-banner">
-    <div class="fl-text">
-      <h4>Want someone to do this for you?</h4>
-      <p>Connect with a freelancer who'll execute your plan while you run your shop.</p>
-    </div>
-    <button class="btn-fl" onclick="openModal()">Hire a freelancer</button>
-  </div>
+<input id="budget" placeholder="Budget">
+
+<div class="form-group full">
+<button onclick="generatePlan()" id="generateBtn">Generate Plan</button>
+</div>
 
 </div>
 
-<!-- Modal -->
-<div class="overlay" id="overlay" onclick="backdropClose(event)">
-  <div class="modal">
-    <h3>What kind of help do you need?</h3>
-    <p>We'll match you with the right freelancer.</p>
-    <div class="m-opts">
-      <div class="m-opt" onclick="pick('whatsapp')">
-        <span class="m-ico">💬</span>
-        <div>
-          <strong>WhatsApp Marketing Setup</strong>
-          <small>Broadcast lists, scheduling, auto-replies</small>
-        </div>
-      </div>
-      <div class="m-opt" onclick="pick('social')">
-        <span class="m-ico">📱</span>
-        <div>
-          <strong>Social Media Management</strong>
-          <small>Instagram posts, reels, captions</small>
-        </div>
-      </div>
-      <div class="m-opt" onclick="pick('full')">
-        <span class="m-ico">🚀</span>
-        <div>
-          <strong>Full Brand Growth Package</strong>
-          <small>End-to-end execution of your AI plan</small>
-        </div>
-      </div>
-    </div>
-    <button class="btn-cancel" onclick="closeModal()">Maybe later</button>
-  </div>
+</div>
+
+<div class="loader" id="loader">Wait a Second Your Profits are loading :)</div>
+</div>
+
+<div id="output-section">
+
+<div class="output-grid">
+
+<div class="out-card full orange">
+<h3>3 Day Plan</h3>
+<div id="plan"></div>
+</div>
+
+<div class="out-card pink">
+<h3>Instagram</h3>
+<div id="insta"></div>
+</div>
+
+<div class="out-card green">
+<h3>WhatsApp</h3>
+<div id="wa"></div>
+</div>
+
+<div class="out-card full yellow">
+<h3>Your Edge</h3>
+<div id="edge"></div>
+</div>
+
+</div>
+
+</div>
+<a href="/freelancers">
+  <button class="Imp-but">Hire Professionals to do These works?</button>
+</a>
+</div>
 </div>
 
 <script>
-/* ── API ── */
-function sendData() {
-  const btn = document.querySelector('.btn-gen');
-  const payload = {
-    business: v('business'), location: v('location'),
-    goal: v('goal'),         budget:   v('budget'),
-  };
-
-  if (!payload.business || !payload.location) {
-    alert('Please enter your business type and location.');
-    return;
-  }
-
-  btn.classList.add('loading');
-  btn.querySelector('.btn-text').textContent = 'Generating…';
-  document.getElementById('output-card').classList.remove('show');
-
-  fetch('/generate/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': cookie('csrftoken') },
-    body: JSON.stringify(payload)
-  })
-  .then(r => { if (!r.ok) throw new Error('Server error ' + r.status); return r.json(); })
-  .then(d => {
-    render(d.output || 'No output returned.');
-    show();
-  })
-  .catch(e => { renderRaw('Error: ' + e.message); show(); })
-  .finally(() => {
-    btn.classList.remove('loading');
-    btn.querySelector('.btn-text').textContent = 'Generate my plan';
-  });
+function setMode(e){
+document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));
+e.target.classList.add('active');
 }
 
-function show() {
-  const card = document.getElementById('output-card');
-  card.classList.add('show');
-  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+async function generatePlan(){
+const business=document.getElementById('business').value;
+const location=document.getElementById('location').value.trim();
+const goal=document.getElementById('goal').value.trim();
+const budget=document.getElementById('budget').value.trim();
+
+if(!business||!location){
+alert("fill required");
+return;
 }
 
-/* ── Renderer ── */
-const SECTIONS = [
-  { num:'1', icon:'💬', label:'WhatsApp Promotional Messages' },
-  { num:'2', icon:'📸', label:'Instagram Post Ideas'          },
-  { num:'3', icon:'🏷️', label:'Low-Cost Offer Strategy'       },
-  { num:'4', icon:'🗓️', label:'3-Day Action Plan'             },
-];
+const btn=document.getElementById("generateBtn");
+const loader=document.getElementById("loader");
+const out=document.getElementById("output-section");
 
-function render(raw) {
-  const body = document.getElementById('out-body');
-  body.innerHTML = '';
+btn.disabled=true;
+loader.classList.add("active");
+out.classList.remove("visible");
 
-  // Detect numbered top-level headings like "1.", "1:" etc.
-  const re = /(?:^|\n)\s*\**\s*(\d+)[.\:]\s+([^\n]+)/g;
-  const hits = [];
-  let m;
-  while ((m = re.exec(raw)) !== null)
-    hits.push({ num: m[1], heading: m[2].replace(/\*+/g,'').trim(), idx: m.index });
+try{
+const res=await fetch("/generate/",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({business,location,goal,budget})
+});
 
-  if (hits.length >= 2) {
-    hits.forEach((h, i) => {
-      const start = raw.indexOf('\n', h.idx) + 1;
-      const end   = i + 1 < hits.length ? hits[i+1].idx : raw.length;
-      const body2 = raw.slice(start, end).trim();
-      const def   = SECTIONS.find(s => s.num === h.num) || { icon:'•', label: h.heading };
-      body.appendChild(makeSection(def.icon, def.label, body2));
-    });
-  } else {
-    renderRaw(raw);
-  }
+const data = await res.json();
+const text = data.output || "";
+
+function getPart(name){
+  const lower = text.toLowerCase();
+  const start = lower.indexOf(name);
+  if(start === -1) return "";
+
+  const rest = text.slice(start + name.length);
+  const next = rest.search(/\n\d+\./); 
+
+  return next !== -1 ? rest.slice(0, next).trim() : rest.trim();
 }
 
-function makeSection(icon, label, content) {
-  const sec = el('div', 'out-section');
-  const hd  = el('div', 'out-section-hd');
-  hd.innerHTML = `<span class="s-ico">${icon}</span><h3>${label}</h3>`;
-  sec.appendChild(hd);
+document.getElementById("plan").textContent =
+  getPart("3 day") || getPart("action plan") || text;
 
-  const lines = content
-    .split('\n')
-    .map(l => l.replace(/^[\s\-\*\•\d\.]+/, '').replace(/\*+/g,'').trim())
-    .filter(l => l.length > 3);
+document.getElementById("insta").textContent =
+  getPart("instagram") || "—";
 
-  if (!lines.length) {
-    const p = el('p','out-item-text'); p.style.fontSize = '.88rem';
-    p.textContent = content; sec.appendChild(p);
-    return sec;
-  }
+document.getElementById("wa").textContent =
+  getPart("whatsapp") || "—";
 
-  const list = el('div','out-items');
-  lines.forEach((line, i) => {
-    const row  = el('div','out-item');
-    const num  = el('div','out-item-n');
-    const txt  = el('div','out-item-text');
-    const isDay = /^day\s*[123]/i.test(line);
+document.getElementById("edge").textContent =
+  getPart("advantage") || getPart("edge") || "—";
 
-    num.textContent = isDay ? '→' : (i + 1);
+out.classList.add("visible");
 
-    if (isDay) {
-      const dm = line.match(/^(day\s*\d)/i);
-      txt.innerHTML = `<span class="day-pill">${dm ? dm[1] : 'Day'}</span>`
-        + line.replace(/^day\s*\d[:\-\s]*/i,'').trim();
-    } else {
-      txt.textContent = line;
-    }
-
-    row.appendChild(num); row.appendChild(txt);
-    list.appendChild(row);
-  });
-
-  sec.appendChild(list);
-  return sec;
+}catch(e){
+alert("request failed");
+console.error(e);
 }
 
-function renderRaw(text) {
-  document.getElementById('out-body').innerHTML =
-    `<div class="out-raw">${text}</div>`;
+loader.classList.remove("active");
+btn.disabled=false;
+}
+function formatText(t){
+  return t
+    .replace(/Day\s*\d:/gi,"\n\n$&")
+    .replace(/Post\s*\d:/gi,"\n\n$&")
+    .replace(/Hook line\s*-/gi,"\nHook:")
+    .replace(/Caption\s*-/gi,"\nCaption:")
+    .replace(/Offer/gi,"\nOffer")
+    .replace(/\n{3,}/g,"\n\n")
+    .trim();
 }
 
-/* ── Utils ── */
-function el(tag, cls) { const e = document.createElement(tag); e.className = cls; return e; }
-function v(id)  { return document.getElementById(id).value.trim(); }
-function cookie(n) { const x = document.cookie.match('(^|;)\\s*'+n+'\\s*=\\s*([^;]+)'); return x ? x.pop() : ''; }
+document.getElementById("plan").textContent =
+  formatText(getPart("3 day") || text);
 
-document.addEventListener('keydown', e => { if (e.key === 'Enter') sendData(); });
+document.getElementById("insta").textContent =
+  formatText(getPart("instagram"));
 
-/* ── Modal ── */
-function openModal()  { document.getElementById('overlay').classList.add('open'); }
-function closeModal() { document.getElementById('overlay').classList.remove('open'); }
-function backdropClose(e) { if (e.target.id === 'overlay') closeModal(); }
-function pick(type) {
-  alert('Connecting to freelancer page for: ' + type + '\n→ wire up /freelancers/?service=' + type);
-  closeModal();
-}
+document.getElementById("wa").textContent =
+  formatText(getPart("whatsapp"));
+
+document.getElementById("edge").textContent =
+  formatText(getPart("advantage"));
 </script>
 
 </body>
